@@ -874,6 +874,10 @@ textarea[data-i=autoGrow]{resize:none;overflow:hidden;line-height:1.45;padding-t
 .rcal-bc{display:flex;flex-wrap:wrap;gap:2px}.rcal-bc span{font-size:.56rem;font-weight:700;color:#fff;border-radius:4px;padding:0 4px;line-height:1.5}
 .rcal-ln u,.rcal-many u{text-decoration:none;font-size:.72rem;font-weight:800}.rcal-many{display:none;font-size:.62rem;font-weight:700;color:var(--ink-2)}
 .rcal-d.today.has{box-shadow:0 0 0 2px var(--primary)}
+/* Fridays: light red */
+.rcal-w.fri{color:#C0504A}.rcal-d.fri{background:#FDECEC;color:#B4423B}.rcal-d.fri.has{background:#FFF6F6;border-color:#F3C9C6}
+:root[data-theme="dark"] .rcal-d.fri{background:#3A2426;color:#F0A39D}:root[data-theme="dark"] .rcal-d.fri.has{background:#2E2022;border-color:#5A3335}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .rcal-d.fri{background:#3A2426;color:#F0A39D} :root:not([data-theme="light"]) .rcal-d.fri.has{background:#2E2022;border-color:#5A3335} }
 .rcal-list{margin-top:12px;border-top:1px solid var(--line-2)}.rcal-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 4px;border:0;border-bottom:1px solid var(--line-2);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .rcal-r:last-child{border-bottom:0}.rcal-r:hover{background:var(--surface-2)}.rcal-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
 .rcal-p{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.rcal-p b{font:700 1.35rem var(--f-head)}
@@ -2653,11 +2657,11 @@ function regMonth(m, regs, sf){ { const y = +m.slice(0,4), mo = +m.slice(5)-1, f
     const cells = [...Array(first).fill(''), ...Array.from({ length:n }, (_, i) => i+1)];
     return `<div class="card rcal-card"><div class="rcal-h"><div class="rcal-nav"><button class="icon-btn" data-a="regMonth" data-n="-1" aria-label="Previous month">${ic('left')}</button><h2>${MONL[mo]} ${y}</h2><button class="icon-btn" data-a="regMonth" data-n="1" aria-label="Next month">${ic('right')}</button>
       <select class="inp rcal-st" data-c="regFilter" data-k="st" aria-label="Status">${opts([['','All'],['draft','Draft'],['final','Finalized']], sf)}</select></div><span class="small muted">${regs.length} register${regs.length===1?'':'s'}${regs.length ? ` · avg ${avg}%` : ''}</span></div>
-      <div class="rcal">${['S','M','T','W','T','F','S'].map(x => `<span class="rcal-w">${x}</span>`).join('')}${cells.map(d => { if(!d) return '<span></span>'; const hit = day[d], today = `${m}-${pad(d)}`===TODAY();
-        if(!hit) return `<span class="rcal-d${today ? ' today' : ''}"><b>${d}</b></span>`;
+      <div class="rcal">${['S','M','T','W','T','F','S'].map((x, i) => `<span class="rcal-w${i===5 ? ' fri' : ''}">${x}</span>`).join('')}${cells.map(d => { if(!d) return '<span></span>'; const hit = day[d], today = `${m}-${pad(d)}`===TODAY(), fri = (first + d - 1) % 7 === 5 ? ' fri' : '';   // Fridays in light red
+        if(!hit) return `<span class="rcal-d${today ? ' today' : ''}${fri}"><b>${d}</b></span>`;
         const p = Math.round(hit.reduce((a, [, c]) => a + c.pct, 0) / hit.length), many = hit.length > 1;
         /* mini card: a top strip with one colour per session, then a line per session (type, batch chips, %) */
-        return `<button class="rcal-d has${today ? ' today' : ''}" ${many ? `data-a="regDay" data-ids="${hit.map(([r]) => r.id).join(',')}"` : `data-a="go" data-r="register" data-id="${hit[0][0].id}"`}>
+        return `<button class="rcal-d has${today ? ' today' : ''}${fri}" ${many ? `data-a="regDay" data-ids="${hit.map(([r]) => r.id).join(',')}"` : `data-a="go" data-r="register" data-id="${hit[0][0].id}"`}>
           <span class="rcal-strip">${hit.map(([, c]) => `<i style="background:${rateCol(c.pct)}"></i>`).join('')}</span><span class="rcal-in"><b class="rcal-n">${d}</b>
           ${hit.map(([r, c]) => `<span class="rcal-ln"><span class="rcal-ty">${esc(r.type.split(' ')[0])}</span><span class="rcal-bc">${batchChips(r)}</span><u style="color:${rateCol(c.pct)}">${c.pct}%</u></span>`).join('')}
           ${many ? `<span class="rcal-many">${hit.length} sessions · <u style="color:${rateCol(p)}">${p}%</u></span>` : ''}</span></button>`; }).join('')}</div>
