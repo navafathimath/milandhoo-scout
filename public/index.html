@@ -858,6 +858,16 @@ textarea[data-i=autoGrow]{resize:none;overflow:hidden;line-height:1.45;padding-t
   .rm-r.rm-badge .rm-act{grid-column:2;grid-row:2;flex-direction:column;align-items:stretch} .rm-r.rm-badge .rm-act .primary{order:-1} }
 .rm-why{margin-top:8px;background:var(--surface-2);border-radius:8px;padding:7px 10px;font-size:.85rem;color:var(--ink-2)}
 .btag{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--wash);color:var(--ink-2);white-space:nowrap}
+.rcal-card{margin-bottom:16px;padding:16px 18px}.rcal-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.rcal-h h2{margin:0;font-size:1.15rem}
+.rcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.rcal-w{font-size:.7rem;font-weight:700;color:var(--ink-2);text-align:center;padding-bottom:2px}
+.rcal-d{position:relative;min-height:54px;border-radius:10px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;font:inherit;color:var(--ink-2);opacity:.75}
+.rcal-d b{font-size:.92rem;font-weight:600}.rcal-d.has{opacity:1;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--c) 16%,var(--surface))}.rcal-d.has:hover{box-shadow:0 0 0 2px var(--c)}
+.rcal-d.has b{font-weight:800}.rcal-d u{text-decoration:none;font-size:.72rem;font-weight:800;color:var(--c)}.rcal-d i{position:absolute;top:3px;right:5px;font-style:normal;font-size:.6rem;font-weight:800;color:var(--c)}
+.rcal-d.today{box-shadow:inset 0 0 0 2px var(--primary)}
+.rcal-list{margin-top:12px;border-top:1px solid var(--line-2)}.rcal-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 4px;border:0;border-bottom:1px solid var(--line-2);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.rcal-r:last-child{border-bottom:0}.rcal-r:hover{background:var(--surface-2)}.rcal-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.rcal-p{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.rcal-p b{font:700 1.35rem var(--f-head)}
+@media (max-width:560px){ .rcal-card{padding:12px} .rcal{gap:4px} .rcal-d{min-height:44px;border-radius:8px} .rcal-d b{font-size:.8rem} .rcal-d u{font-size:.62rem} .rcal-p b{font-size:1.15rem} }
 .bsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.bsum>button{text-align:left;border:1px solid var(--line);border-left:5px solid var(--bc);border-radius:12px;padding:12px 14px;background:var(--surface);cursor:pointer;display:flex;flex-direction:column;gap:4px;color:inherit;font:inherit}
 @media (max-width:900px){ .bsw-top{display:none} .bstrip{padding:5px 12px;gap:8px;font-size:.82rem} .bsw-m{display:block;flex:none} .top{gap:4px} .bsw-m .bsw-btn{height:34px;padding:0 8px;gap:4px;font-size:.76rem} .bsw-m .bsw-all{display:none} .bsw-m .bsw-all-s{display:inline} .top-right{gap:2px} .top .icon-btn{width:38px} .bsw-m .bsw-it{height:32px;font-size:.78rem} .bs-x span{display:none} }
 @media (max-width:380px){ .top{gap:4px;padding:8px 8px} .top .icon-btn{width:34px;height:38px} .top .logo-m{width:30px;height:30px} .bsw-m .bsw-btn>svg:last-child{display:none} .prof-btn{padding:2px} .prof-btn>svg{display:none} }
@@ -2616,12 +2626,23 @@ function attRegisters(){
     ${field('Month', `<select class="inp" data-c="regFilter" data-k="mo">${opts([['','All months'], ...months.map(m => [m, `${MONL[+m.slice(5)-1]} ${m.slice(0,4)}`])], mo)}</select>`, '" style="width:220px;flex:0 1 auto;min-width:0')}
     ${field('Status', `<select class="inp" data-c="regFilter" data-k="st">${opts([['','Any'],['draft','Draft'],['final','Finalized']], sf)}</select>`, '" style="width:170px;flex:0 1 auto;min-width:0')}
   </div></div>
-  <div class="card" style="padding:6px">${list.map(r => { const c = regCountsB(r); const tot = c.P+c.L+c.A+c.E+c.U || 1;
-    return `<button class="rrow" data-a="go" data-r="register" data-id="${r.id}"><span class="agenda-date" style="width:48px"><span class="small muted">${DOW[pd(r.date).getDay()]}</span><b style="font-size:1.3rem">${pd(r.date).getDate()}</b><span class="small muted">${MON[pd(r.date).getMonth()]}</span></span>
-    <span style="min-width:0"><b style="display:block">${esc(r.type)}</b><span class="small muted">${esc(regWho(r))} · ${c.marked} marked</span>
-    <span style="display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:6px;background:var(--line-2);max-width:280px">${['P','L','A','E'].map(k => `<i style="width:${c[k]*100/tot}%;background:var(--st-${k.toLowerCase()})"></i>`).join('')}</span></span>
-    <b class="num" style="font-family:var(--f-head);font-size:1.15rem">${c.pct}%</b>${r.status==='final' ? chip(ic('lock','sm')+' Final') : chip('Draft','gold')}</button>`; }).join('') || empty('clipboard','No registers match','Change the filters or start a new register.')}</div>`;
+  ${regMonths(list) || `<div class="card">${empty('clipboard','No registers match','Change the filters or start a new register.')}</div>`}`;
 }
+/* Registers list (design E): one card per month - a small calendar with each register day tinted by its attendance, then the month's registers */
+const rateCol = p => p >= 90 ? '#2F6F4F' : p >= 75 ? '#5E8F3E' : p >= 60 ? '#B8860B' : p > 0 ? '#9B2C2C' : '#9AA8B2';
+const batchTags = r => { const fb = regBatches(r); return fb.length ? fb.map(id => `<span class="btag"><span class="bdot" style="background:${batchOf(id).color};width:7px;height:7px"></span>${esc(bName(id))}</span>`).join('') : `<span class="btag">${esc(regWho(r))}</span>`; };
+function regMonths(list){ const by = {}; list.forEach(r => (by[r.date.slice(0,7)] = by[r.date.slice(0,7)] || []).push(r));
+  return Object.entries(by).map(([m, regs]) => { const y = +m.slice(0,4), mo = +m.slice(5)-1, first = new Date(y, mo, 1).getDay(), n = new Date(y, mo+1, 0).getDate();
+    const cs = regs.map(r => [r, regCountsB(r)]), avg = cs.length ? Math.round(cs.reduce((a, [, c]) => a + c.pct, 0) / cs.length) : 0, day = {};
+    cs.forEach(([r, c]) => { const d = +r.date.slice(8); (day[d] = day[d] || []).push([r, c]); });
+    const cells = [...Array(first).fill(''), ...Array.from({ length:n }, (_, i) => i+1)];
+    return `<div class="card rcal-card"><div class="rcal-h"><h2>${MONL[mo]} ${y}</h2><span class="small muted">${regs.length} register${regs.length===1?'':'s'} · avg ${avg}%</span></div>
+      <div class="rcal">${['S','M','T','W','T','F','S'].map(x => `<span class="rcal-w">${x}</span>`).join('')}${cells.map(d => { if(!d) return '<span></span>'; const hit = day[d], today = `${m}-${pad(d)}`===TODAY();
+        if(!hit) return `<span class="rcal-d${today ? ' today' : ''}"><b>${d}</b></span>`;
+        const p = Math.round(hit.reduce((a, [, c]) => a + c.pct, 0) / hit.length), col = rateCol(p);
+        return `<button class="rcal-d has${today ? ' today' : ''}" style="--c:${col}" data-a="go" data-r="register" data-id="${hit[0][0].id}" title="${hit.length} register${hit.length>1?'s':''}"><b>${d}</b><u>${p}%</u>${hit.length > 1 ? `<i>${hit.length}</i>` : ''}</button>`; }).join('')}</div>
+      <div class="rcal-list">${cs.map(([r, c]) => `<button class="rcal-r" data-a="go" data-r="register" data-id="${r.id}"><span class="rcal-t"><b>${DOW[pd(r.date).getDay()]} ${pd(r.date).getDate()} ${MON[pd(r.date).getMonth()]}</b> · ${esc(r.type)} <span class="small muted">· ${c.marked} marked</span>
+        <span class="rcal-tags">${batchTags(r)}</span></span><span class="rcal-p"><b style="color:${rateCol(c.pct)}">${c.pct}%</b>${r.status==='final' ? `<span class="small muted">${ic('lock','sm')}</span>` : chip('Draft','gold')}</span></button>`).join('')}</div></div>`; }).join(''); }
 C.regFilter = el => { R.q[el.dataset.k] = el.value; renderMain(); };
 A.quickRegister = () => createRegister({ date:TODAY(), type:'Regular session', patrol:'all', forBatches:curBatch() ? [curBatch().id] : [] });
 /* the register form (new and edit): date, session type, batches to tick, linked session plan */
