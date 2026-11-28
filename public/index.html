@@ -861,13 +861,22 @@ textarea[data-i=autoGrow]{resize:none;overflow:hidden;line-height:1.45;padding-t
 .rcal-card{margin-bottom:16px;padding:16px 18px}.rcal-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.rcal-h h2{margin:0;font-size:1.15rem}
 .rcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.rcal-w{font-size:.7rem;font-weight:700;color:var(--ink-2);text-align:center;padding-bottom:2px}
 .rcal-d{position:relative;min-height:54px;border-radius:10px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;font:inherit;color:var(--ink-2);opacity:.75}
-.rcal-d b{font-size:.92rem;font-weight:600}.rcal-d.has{opacity:1;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--c) 16%,var(--surface))}.rcal-d.has:hover{box-shadow:0 0 0 2px var(--c)}
-.rcal-d.has b{font-weight:800}.rcal-d u{text-decoration:none;font-size:.72rem;font-weight:800;color:var(--c)}.rcal-d i{position:absolute;top:3px;right:5px;font-style:normal;font-size:.6rem;font-weight:800;color:var(--c)}
-.rcal-d.today{box-shadow:inset 0 0 0 2px var(--primary)}
+.rcal-d b{font-size:.92rem;font-weight:600}.rcal-d.today{box-shadow:inset 0 0 0 2px var(--primary)}
+/* register day (mini card) */
+.rcal-d.has{opacity:1;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:0;overflow:hidden;justify-content:flex-start;align-items:stretch;text-align:left;min-height:84px}
+.rcal-d.has:hover{border-color:var(--primary);box-shadow:var(--shadow)}.rcal-strip{display:flex;height:5px;flex:none}.rcal-strip i{flex:1}.rcal-strip i+i{border-left:2px solid var(--surface)}
+.rcal-in{display:flex;flex-direction:column;gap:3px;padding:5px 6px}.rcal-in .rcal-n{font-weight:800;font-size:.85rem}
+.rcal-ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:center}.rcal-ty{font-size:.56rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);background:var(--wash);border-radius:4px;padding:0 4px}
+.rcal-bc{display:flex;flex-wrap:wrap;gap:2px}.rcal-bc span{font-size:.56rem;font-weight:700;color:#fff;border-radius:4px;padding:0 4px;line-height:1.5}
+.rcal-ln u,.rcal-many u{text-decoration:none;font-size:.72rem;font-weight:800}.rcal-many{display:none;font-size:.62rem;font-weight:700;color:var(--ink-2)}
+.rcal-d.today.has{box-shadow:0 0 0 2px var(--primary)}
 .rcal-list{margin-top:12px;border-top:1px solid var(--line-2)}.rcal-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 4px;border:0;border-bottom:1px solid var(--line-2);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .rcal-r:last-child{border-bottom:0}.rcal-r:hover{background:var(--surface-2)}.rcal-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
 .rcal-p{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.rcal-p b{font:700 1.35rem var(--f-head)}
-@media (max-width:560px){ .rcal-card{padding:12px} .rcal{gap:4px} .rcal-d{min-height:44px;border-radius:8px} .rcal-d b{font-size:.8rem} .rcal-d u{font-size:.62rem} .rcal-p b{font-size:1.15rem} }
+@media (max-width:560px){ .rcal-card{padding:12px} .rcal{gap:4px} .rcal-d{min-height:58px;border-radius:8px} .rcal-d.has{min-height:58px} .rcal-d b{font-size:.8rem} .rcal-p b{font-size:1.15rem}
+  .rcal-in{padding:3px 4px;gap:2px} .rcal-bc{display:none} .rcal-ln{grid-template-columns:1fr} .rcal-ty{font-size:.52rem;padding:0 3px;justify-self:start;text-transform:none;letter-spacing:0} .rcal-ln u{font-size:.6rem}
+  .rcal-d.has .rcal-ln:nth-of-type(n+2){display:none} .rcal-many{display:block;font-size:.5rem} .rcal-d.has:has(.rcal-many) .rcal-ln{display:none} }
+@media (max-width:374px){ .rcal-ty{display:none} }
 .bsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.bsum>button{text-align:left;border:1px solid var(--line);border-left:5px solid var(--bc);border-radius:12px;padding:12px 14px;background:var(--surface);cursor:pointer;display:flex;flex-direction:column;gap:4px;color:inherit;font:inherit}
 @media (max-width:900px){ .bsw-top{display:none} .bstrip{padding:5px 12px;gap:8px;font-size:.82rem} .bsw-m{display:block;flex:none} .top{gap:4px} .bsw-m .bsw-btn{height:34px;padding:0 8px;gap:4px;font-size:.76rem} .bsw-m .bsw-all{display:none} .bsw-m .bsw-all-s{display:inline} .top-right{gap:2px} .top .icon-btn{width:38px} .bsw-m .bsw-it{height:32px;font-size:.78rem} .bs-x span{display:none} }
 @media (max-width:380px){ .top{gap:4px;padding:8px 8px} .top .icon-btn{width:34px;height:38px} .top .logo-m{width:30px;height:30px} .bsw-m .bsw-btn>svg:last-child{display:none} .prof-btn{padding:2px} .prof-btn>svg{display:none} }
@@ -2631,6 +2640,11 @@ function attRegisters(){
 /* Registers list (design E): one card per month - a small calendar with each register day tinted by its attendance, then the month's registers */
 const rateCol = p => p >= 90 ? '#2F6F4F' : p >= 75 ? '#5E8F3E' : p >= 60 ? '#B8860B' : p > 0 ? '#9B2C2C' : '#9AA8B2';
 const batchTags = r => { const fb = regBatches(r); return fb.length ? fb.map(id => `<span class="btag"><span class="bdot" style="background:${batchOf(id).color};width:7px;height:7px"></span>${esc(bName(id))}</span>`).join('') : `<span class="btag">${esc(regWho(r))}</span>`; };
+const batchChips = r => { const fb = regBatches(r); return fb.length ? fb.map(id => `<span style="background:${batchOf(id).color}">${esc(bName(id).replace(/^Batch\s*/i, 'B'))}</span>`).join('') : '<span style="background:#7A8D9B">All</span>'; };
+/* a day with several registers: choose which one to open */
+A.regDay = el => { const regs = el.dataset.ids.split(',').map(id => S.registers.find(r => r.id===id)).filter(Boolean);
+  modal({ title:`${fmtD(regs[0].date,'long')} · ${regs.length} sessions`, body:`<div class="stack" style="gap:8px">${regs.map(r => { const c = regCountsB(r); return `<button class="rcal-r" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px" data-a="go" data-r="register" data-id="${r.id}"><span class="rcal-t"><b>${esc(r.type)}</b> <span class="small muted">· ${c.marked} marked</span><span class="rcal-tags">${batchTags(r)}</span></span><span class="rcal-p"><b style="color:${rateCol(c.pct)}">${c.pct}%</b>${r.status==='final' ? `<span class="small muted">${ic('lock','sm')}</span>` : chip('Draft','gold')}</span></button>`; }).join('')}</div>`,
+    foot:`<button type="button" class="btn" data-a="closeModal">Close</button>` }); };
 function regMonths(list){ const by = {}; list.forEach(r => (by[r.date.slice(0,7)] = by[r.date.slice(0,7)] || []).push(r));
   return Object.entries(by).map(([m, regs]) => { const y = +m.slice(0,4), mo = +m.slice(5)-1, first = new Date(y, mo, 1).getDay(), n = new Date(y, mo+1, 0).getDate();
     const cs = regs.map(r => [r, regCountsB(r)]), avg = cs.length ? Math.round(cs.reduce((a, [, c]) => a + c.pct, 0) / cs.length) : 0, day = {};
@@ -2639,8 +2653,12 @@ function regMonths(list){ const by = {}; list.forEach(r => (by[r.date.slice(0,7)
     return `<div class="card rcal-card"><div class="rcal-h"><h2>${MONL[mo]} ${y}</h2><span class="small muted">${regs.length} register${regs.length===1?'':'s'} · avg ${avg}%</span></div>
       <div class="rcal">${['S','M','T','W','T','F','S'].map(x => `<span class="rcal-w">${x}</span>`).join('')}${cells.map(d => { if(!d) return '<span></span>'; const hit = day[d], today = `${m}-${pad(d)}`===TODAY();
         if(!hit) return `<span class="rcal-d${today ? ' today' : ''}"><b>${d}</b></span>`;
-        const p = Math.round(hit.reduce((a, [, c]) => a + c.pct, 0) / hit.length), col = rateCol(p);
-        return `<button class="rcal-d has${today ? ' today' : ''}" style="--c:${col}" data-a="go" data-r="register" data-id="${hit[0][0].id}" title="${hit.length} register${hit.length>1?'s':''}"><b>${d}</b><u>${p}%</u>${hit.length > 1 ? `<i>${hit.length}</i>` : ''}</button>`; }).join('')}</div>
+        const p = Math.round(hit.reduce((a, [, c]) => a + c.pct, 0) / hit.length), many = hit.length > 1;
+        /* mini card: a top strip with one colour per session, then a line per session (type, batch chips, %) */
+        return `<button class="rcal-d has${today ? ' today' : ''}" ${many ? `data-a="regDay" data-ids="${hit.map(([r]) => r.id).join(',')}"` : `data-a="go" data-r="register" data-id="${hit[0][0].id}"`}>
+          <span class="rcal-strip">${hit.map(([, c]) => `<i style="background:${rateCol(c.pct)}"></i>`).join('')}</span><span class="rcal-in"><b class="rcal-n">${d}</b>
+          ${hit.map(([r, c]) => `<span class="rcal-ln"><span class="rcal-ty">${esc(r.type.split(' ')[0])}</span><span class="rcal-bc">${batchChips(r)}</span><u style="color:${rateCol(c.pct)}">${c.pct}%</u></span>`).join('')}
+          ${many ? `<span class="rcal-many">${hit.length} sessions · <u style="color:${rateCol(p)}">${p}%</u></span>` : ''}</span></button>`; }).join('')}</div>
       <div class="rcal-list">${cs.map(([r, c]) => `<button class="rcal-r" data-a="go" data-r="register" data-id="${r.id}"><span class="rcal-t"><b>${DOW[pd(r.date).getDay()]} ${pd(r.date).getDate()} ${MON[pd(r.date).getMonth()]}</b> · ${esc(r.type)} <span class="small muted">· ${c.marked} marked</span>
         <span class="rcal-tags">${batchTags(r)}</span></span><span class="rcal-p"><b style="color:${rateCol(c.pct)}">${c.pct}%</b>${r.status==='final' ? `<span class="small muted">${ic('lock','sm')}</span>` : chip('Draft','gold')}</span></button>`).join('')}</div></div>`; }).join(''); }
 C.regFilter = el => { R.q[el.dataset.k] = el.value; renderMain(); };
